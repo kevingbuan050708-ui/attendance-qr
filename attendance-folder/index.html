@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Attendance System with Auth (Offline PWA)</title>
+
+<!-- Font Awesome for eye toggle -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<!-- Tailwind (for layout, still okay to use in dev) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- App CSS -->
+<link rel="stylesheet" href="style.css">
+
+<meta name="theme-color" content="#ff99c8">
+</head>
+
+<body>
+
+<!-- ================= AUTH ================= -->
+<div id="auth-container" class="flex items-center justify-center min-h-screen">
+  <div class="bg-gray-800 text-white rounded-lg p-8 w-full max-w-md">
+
+    <!-- REGISTER -->
+    <div id="register-form">
+      <h2 class="text-2xl font-bold text-center text-green-500 mb-4">Register</h2>
+      <p class="text-center mb-6">Signup now and get full access.</p>
+
+      <form onsubmit="register(event)">
+        <div class="flex space-x-4 mb-4">
+          <input id="firstname" placeholder="Firstname" class="input-half" required>
+          <input id="lastname" placeholder="Lastname" class="input-half" required>
+        </div>
+
+        <input id="email" type="email" placeholder="Email" class="input-full mb-4" required>
+
+        <div class="password-wrap">
+          <input id="password" type="password" placeholder="Password" class="input-full password-field" required>
+          <i class="fas fa-eye toggle-eye"></i>
+        </div>
+
+        <div class="password-wrap mb-6">
+          <input id="confirm-password" type="password" placeholder="Confirm Password" class="input-full password-field" required>
+          <i class="fas fa-eye toggle-eye"></i>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+
+      <p class="text-center mt-4">
+        Already have an account?
+        <a href="#" onclick="toggleForms()" class="text-green-500">Signin</a>
+      </p>
+    </div>
+
+    <!-- SIGN IN -->
+    <div id="signin-form" class="hidden">
+      <h2 class="text-2xl font-bold text-center text-green-500 mb-4">Sign In</h2>
+
+      <form onsubmit="signin(event)">
+        <input id="signin-email" type="email" placeholder="Email" class="input-full mb-4" required>
+
+        <div class="password-wrap mb-4">
+          <input id="signin-password" type="password" placeholder="Password" class="input-full password-field" required>
+          <i class="fas fa-eye toggle-eye"></i>
+        </div>
+
+        <button type="submit" class="submit-btn">Sign In</button>
+      </form>
+
+      <p class="text-center mt-4">
+        Don’t have an account?
+        <a href="#" onclick="toggleForms()" class="text-green-500">Register</a>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= ATTENDANCE ================= -->
+<div id="attendance-container" class="hidden p-4">
+
+  <!-- Logout Bar -->
+  <div class="logout-bar">
+    <div id="user-display" class="font-bold text-lg"></div>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+
+  <h2 class="text-xl font-bold mb-4">Attendance System</h2>
+
+  <!-- SECTION BUTTONS -->
+  <div class="section-buttons flex flex-wrap gap-2 mb-4">
+    <button class="section-btn jobs-btn" onclick="showSection('jobs')">12 - JOBS</button>
+    <button class="section-btn beck-btn" onclick="showSection('beck')">12 - BECK</button>
+    <button class="section-btn babbage-btn" onclick="showSection('babbage')">12 - BABBAGE</button>
+    <button class="section-btn procter-btn" onclick="showSection('procter')">12 - PROCTER</button>
+    <button class="section-btn bezos-btn" onclick="showSection('bezos')">12 - BEZOS</button>
+    <button class="section-btn adria-btn" onclick="showSection('adria')">12 - ADRIA</button>
+    <button class="section-btn musk-btn" onclick="showSection('musk')">12 - MUSK</button>
+  </div>
+
+  <!-- All Absent Button -->
+  <button id="all-absents-btn" class="all-absent-btn">ALL STUDENT ABSENTS</button>
+
+  <!-- Tables Wrapper -->
+  <div id="tablesWrapper" class="mt-4"></div>
+
+  <!-- Calendar -->
+  <div class="calendar-container mt-6">
+    <h3>📅 Calendar</h3>
+    <div id="current-calendar"></div>
+  </div>
+
+  <!-- All Absents Table -->
+  <div id="all-absents-container" class="hidden mt-6">
+    <h3>📋 All Absent Students (Grade 12)</h3>
+    <table id="all-absents-table">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Section</th>
+          <th>Absent Count</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- PWA Status -->
+  <div id="sw-status">
+    Service worker: <span id="sw-msg">registering...</span>
+    <div class="mt-2">
+      <button id="download-sw">Download service-worker.js</button>
+      <button id="download-manifest">Download manifest.json</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- APP JS -->
+<script src="script.js"></script>
+</body>
+</html>

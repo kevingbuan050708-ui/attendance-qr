@@ -1,0 +1,153 @@
+/* ================= GENERAL ================= */
+body {
+  font-family: Arial, sans-serif;
+  background: #ffd6e7;
+  padding: 20px;
+}
+
+.hidden { display: none; }
+
+/* ================= INPUTS ================= */
+.input-full {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.input-half {
+  width: 50%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* ================= PASSWORD TOGGLE ================= */
+.password-wrap {
+  position: relative;
+}
+
+.toggle-eye {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+}
+
+/* ================= BUTTONS ================= */
+button {
+  padding: 8px 15px;
+  margin: 3px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Attendance / Section Buttons */
+.section-btn {
+  font-weight: bold;
+  padding: 10px 15px;
+  color: white;
+  border-radius: 6px;
+  margin: 4px 2px;
+}
+
+/* Restore old colors for section buttons */
+.jobs-btn { background: #FF69B4; }
+.beck-btn { background: #FF7F50; }
+.babbage-btn { background: #FF8C00; }
+.procter-btn { background: #1E90FF; }
+.bezos-btn { background: #32CD32; }
+.adria-btn { background: #867a8b; }
+.musk-btn { background: #FF1493; }
+
+/* P/L/A / Undo / Delete / All Absents Buttons */
+.all-absent-btn { background-color: #ff0000; color: white; }
+.btn-present { background-color: #4CAF50; color: white; }
+.btn-late { background-color: #FFA500; color: white; }
+.btn-absent { background-color: #DC143C; color: white; }
+.btn-delete { background-color: #B22222; color: white; }
+.btn-undo { background-color: #6a5acd; color: white; }
+
+/* Submit & Auth Buttons */
+.submit-btn {
+  width: 100%;
+  background: #4CAF50;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  margin-top: 30px;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+  display: none;
+  border: 3px solid #ff99c8;
+}
+
+/* ================= TABLES ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: white;
+}
+
+th {
+  background: #ffb3d9;
+  color: black;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Undo button spacing */
+.undo-global-btn {
+  margin-bottom: 10px;
+}
+
+/* ================= LOGOUT BAR ================= */
+.logout-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.logout-btn {
+  background: red;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* ================= CALENDAR ================= */
+.calendar-table {
+  width: 650px;
+  margin: auto;
+}
+
+.calendar-today {
+  background: #4CAF50;
+  color: white;
+  border-radius: 50%;
+}
+
+/* ================= PWA STATUS ================= */
+#sw-status {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #fff7f9;
+  border: 1px solid #ffd2e6;
+}

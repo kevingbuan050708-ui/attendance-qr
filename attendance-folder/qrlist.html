@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student QR Codes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6ff;
+  padding: 20px;
+}
+.student {
+  background: #fff;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: inline-block;
+  width: 220px;
+  text-align: center;
+}
+.name {
+  margin-top: 10px;
+  font-weight: bold;
+}
+h1 {
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎓 Student QR Codes</h1>
+
+<div id="students"></div>
+
+<script>
+// ================= STUDENT LIST =================
+const students = [
+  "ALCABASA, BENEDICT I.",
+  "ANACLETO, JESTHER KEN P.",
+  "BASTOL, CHRISTOPHER E. ",
+  "BEA, MC GUIVER G.",
+  "BONDOC, STEVIN MICHAEL",
+  "BUAN, KEVIN G.",
+  "CARBO, JOHN MCLEIN P.",
+  "CELESTE, EDWIN N.",
+  "CONCEPTION, CYRUS NATHAN E.",
+  "GAMBALAN, RAPHAEL E.",
+  "GUILLENO, MARJUN D.",
+  "GUINTO, EON CYRUS P.",
+  "ISRAEL, ASHLEY SHAN D.",
+  "LAZARO, CALVIN KANE V.",
+  "LAZATIN, JOHN CHRISTIAN",
+  "MADAYAG, NICOLAS",
+  "ORO, JUSTIN F.",
+  "PANGILINAN, LANCE S.",
+  "PECJO, JOHN MICHAEL M.",
+  "PESQUERA, AXCEL ROSE A.",
+  "RIVA, KEVIN",
+  "RIVERA, JAMAICO FRIHNZ D.",
+  "SALONGA, RINOY A.",
+  "TAYAG, PRINCE J.",
+  "GONZALES, ETHAN MATTHEW S.",
+  "LAGARAS, ALVHIN B.",
+  "CANLAS, ZHYESHA M.",
+  "GARCIA, AALEXIS CHRISTINE R.",
+  "NARCISO, CLOWIE S.",
+  "PAMINDAN, ANDREA S.",
+  "PIDAL, SARAH JEAN E.",
+  "PLACIDES, ALTHEA FAITH G.",
+  "REGALA, JENALYN U.",
+  "SALAZAR, NATHALIE B.",
+  "YAMBAO, JHEYRENE L."
+];
+
+// ================= GENERATE QR =================
+const container = document.getElementById("students");
+
+students.forEach(name => {
+  const div = document.createElement("div");
+  div.className = "student";
+
+  const qrDiv = document.createElement("div");
+  const label = document.createElement("div");
+  label.className = "name";
+  label.textContent = name;
+
+  div.appendChild(qrDiv);
+  div.appendChild(label);
+  container.appendChild(div);
+
+  const link =
+    `https://systemattendance.netlify.app/?student=${encodeURIComponent(name)}`;
+
+  new QRCode(qrDiv, {
+    text: link,
+    width: 180,
+    height: 180
+  });
+});
+</script>
+
+</body>
+</html>
